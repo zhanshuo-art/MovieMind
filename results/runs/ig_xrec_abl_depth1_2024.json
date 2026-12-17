@@ -1,0 +1,117 @@
+{
+  "model": "ig_xrec",
+  "seed": 2024,
+  "tag": "abl_depth1_2024",
+  "n_seeds": 1,
+  "best_epoch": 22,
+  "epochs_run": 32,
+  "early_stopped": true,
+  "train_time_sec": 1498.5,
+  "epoch_time_mean_sec": 46.83,
+  "val": {
+    "recall@10": 0.08336095459065297,
+    "ndcg@10": 0.040796961724777,
+    "precision@10": 0.008336095459065298,
+    "recall@20": 0.14103413987404706,
+    "ndcg@20": 0.055328068296758695,
+    "precision@20": 0.007051706993702353,
+    "coverage@10": 0.4256,
+    "avg_popularity@10": 731.3792177659927,
+    "tail_coverage@10": 0.28228708516593365,
+    "tail_ratio@10": 0.1081703679151475,
+    "coverage@20": 0.53344,
+    "avg_popularity@20": 672.5012346702022,
+    "tail_coverage@20": 0.41703318672530987,
+    "tail_ratio@20": 0.15053861451773284
+  },
+  "test": {
+    "recall@10": 0.07275439177991382,
+    "ndcg@10": 0.03642230593119099,
+    "precision@10": 0.007275439177991382,
+    "recall@20": 0.12164401723566456,
+    "ndcg@20": 0.04863189832242103,
+    "precision@20": 0.006082200861783228,
+    "coverage@10": 0.42592,
+    "avg_popularity@10": 730.6378024527677,
+    "tail_coverage@10": 0.282686925229908,
+    "tail_ratio@10": 0.10843553198541597,
+    "coverage@20": 0.53376,
+    "avg_popularity@20": 671.4655452436195,
+    "tail_coverage@20": 0.4174330267892843,
+    "tail_ratio@20": 0.15111037454424925
+  },
+  "config": {
+    "data": {
+      "dataset": "ml-1m",
+      "raw_dir": "data/raw/ml-1m",
+      "processed_dir": "data/processed/ml1m",
+      "rating_threshold": 4,
+      "min_user_positives": 5,
+      "min_item_positives": 5,
+      "split": "leave_one_out_time"
+    },
+    "model": {
+      "embedding_dim": 64,
+      "n_layers": 1,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 4096,
+      "epochs": 100,
+      "patience": 10,
+      "seed": 2024,
+      "dense_adj": true,
+      "contrastive_temperature": 0.2,
+      "lambda_cl": 0.1,
+      "eps": 0.1,
+      "cl_sample_size": 1024,
+      "lambda_intent": 0.05,
+      "genre_hidden": 64,
+      "eval_every": 1,
+      "eval_topk": [
+        10,
+        20
+      ],
+      "valid_metric": "ndcg@20"
+    },
+    "rerank": {
+      "alpha_grid": [
+        0.0,
+        0.05,
+        0.1,
+        0.2
+      ]
+    }
+  },
+  "data_meta": {
+    "n_users": 6034,
+    "n_items": 3125,
+    "n_train": 562308,
+    "n_val": 6034,
+    "n_test": 6034,
+    "density": 0.029820775604905536,
+    "rating_threshold": 4,
+    "min_user_positives": 5,
+    "min_item_positives": 5,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children's",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "split": "leave_one_out_time"
+  }
+}
